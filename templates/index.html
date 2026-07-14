@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Flower Classifier | AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/4b8b7a0b2b.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+</div>
+
+<nav>
+
+    <div class="logo">
+        🌸 IrisAI
+    </div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Prediction</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+</nav>
+
+<section class="hero">
+
+    <div class="left">
+
+        <h1>
+            AI Powered
+            <span>Iris Flower Classification</span>
+        </h1>
+
+        <p>
+            Predict the species of Iris Flower using an Artificial Neural Network.
+            <br>
+            Fast • Accurate • Intelligent
+        </p>
+
+        <button id="predictBtn">
+            <i class="fas fa-brain"></i>
+            Predict Now
+        </button>
+
+    </div>
+
+    <div class="right">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Iris_versicolor_3.jpg">
+
+    </div>
+
+</section>
+
+<section class="prediction">
+
+    <form action="/predict" method="POST" class="card">
+
+        <h2>🌸 Flower Information</h2>
+
+        <div class="inputBox">
+            <label>Sepal Length</label>
+            <input
+                type="number"
+                step="any"
+                name="sepal_length"
+                placeholder="Enter Sepal Length"
+                required>
+        </div>
+
+        <div class="inputBox">
+            <label>Sepal Width</label>
+            <input
+                type="number"
+                step="any"
+                name="sepal_width"
+                placeholder="Enter Sepal Width"
+                required>
+        </div>
+
+        <div class="inputBox">
+            <label>Petal Length</label>
+            <input
+                type="number"
+                step="any"
+                name="petal_length"
+                placeholder="Enter Petal Length"
+                required>
+        </div>
+
+        <div class="inputBox">
+            <label>Petal Width</label>
+            <input
+                type="number"
+                step="any"
+                name="petal_width"
+                placeholder="Enter Petal Width"
+                required>
+        </div>
+
+        <button type="submit" class="predict">
+            🔮 Predict Flower
+        </button>
+
+    </form>
+
+    <div class="result">
+
+        <h2>Prediction Result</h2>
+
+        <div class="flower">
+            🌺
+        </div>
+
+        <h1 id="flowerName">
+            {{ prediction }}
+        </h1>
+
+        <p>Confidence</p>
+
+        <div class="progress">
+            <div class="bar"></div>
+        </div>
+
+        <h3 id="accuracy">
+            {{ confidence }}%
+        </h3>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h1>Why Choose Our AI?</h1>
+
+    <div class="boxes">
+
+        <div class="box">
+            <i class="fas fa-brain"></i>
+            <h3>Artificial Intelligence</h3>
+            <p>Uses ANN Model for Classification</p>
+        </div>
+
+        <div class="box">
+            <i class="fas fa-bolt"></i>
+            <h3>Fast Prediction</h3>
+            <p>Get Result Within Seconds</p>
+        </div>
+
+        <div class="box">
+            <i class="fas fa-chart-line"></i>
+            <h3>High Accuracy</h3>
+            <p>Trained on Iris Dataset</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 Iris Flower Classification <br>
+        Designed with ❤️ using HTML CSS Flask & Python
+    </p>
+
+</footer>
+
+</body>
+</html>
